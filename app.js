@@ -4,6 +4,8 @@ import { getEmployee, getEmployees, getRandomEmployee } from "#db/employees";
 const app = express();
 export default app;
 
+app.use(express.json());
+
 app.get("/", (req, res) => {
   res.send("Hello employees!");
 });

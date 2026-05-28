@@ -4,19 +4,25 @@ import express from "express";
 const router = express.Router();
 export default router;
 
-app.get("/", (req, res) => {
+router.get("/", (req, res) => {
   const employees = getEmployees();
   res.send(employees);
 });
 
 // Note: this middleware has to come first! Otherwise, Express will treat
 // "random" as the argument to the `id` parameter of /employees/:id.
-app.get("/random", (req, res) => {
+router.get("/random", (req, res) => {
   const employee = getRandomEmployee();
   res.send(employee);
 });
 
-app.get("/:id", (req, res) => {
+router.post("/", (req, res) => {
+  const { name } = req.body;
+  const newEmployee = addEmployee(name);
+  res.status(201).send(newEmployee);
+});
+
+router.get("/:id", (req, res) => {
   const { id } = req.params;
 
   // req.params are always strings, so we need to convert `id` into a number
