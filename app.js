@@ -33,3 +33,8 @@ app.get("/employees/:id", (req, res) => {
 
   res.send(employee);
 });
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).send("Sorry! Something went wrong.");
+});
