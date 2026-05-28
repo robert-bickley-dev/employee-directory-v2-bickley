@@ -17,7 +17,13 @@ router.get("/random", (req, res) => {
 });
 
 router.post("/", (req, res) => {
+  if (!req.body) {
+    res.status(400).send("Request must have a body.");
+  }
   const { name } = req.body;
+  if (!name) {
+    res.status(400).send("New employee must have a name.");
+  }
   const newEmployee = addEmployee(name);
   res.status(201).send(newEmployee);
 });
